@@ -9,6 +9,9 @@ BKnave = Symbol("B is a Knave")
 CKnight = Symbol("C is a Knight")
 CKnave = Symbol("C is a Knave")
 
+ASaidKnight = Symbol("A said I am a Knight")
+ASaidKnave = Symbol("A said I am a Knave")
+
 # Puzzle 0
 # A says "I am both a knight and a knave."
 knowledge0 = And(
@@ -31,13 +34,26 @@ knowledge1 = And(
 # Puzzle 2
 # A says "We are the same kind."
 # B says "We are of different kinds."
+
 knowledge2 = And(
     Or(AKnight, AKnave),
     Not(And(AKnave, AKnight)),
     Or(BKnight, BKnave),
     Not(And(BKnight, BKnave)),
-    Biconditional(AKnight, And(Or(AKnight, BKnight), Or(AKnave, BKnave))),
-    Biconditional(BKnight, And(Or(AKnight, BKnave), Or(AKnave, BKnight)))
+    Biconditional(
+        AKnight,
+        Or(
+            And(AKnight, BKnight),
+            And(AKnave, BKnave)
+        )
+    ),
+    Biconditional(
+        BKnight,
+        Or(
+            And(AKnight, BKnave),
+            And(AKnave, BKnight)
+        )
+    )
 )
 
 # Puzzle 3
@@ -45,15 +61,26 @@ knowledge2 = And(
 # B says "A said 'I am a knave'."
 # B says "C is a knave."
 # C says "A is a knight."
+
 knowledge3 = And(
     Or(AKnight, AKnave),
-    Not(And(AKnave, AKnight)),
+    Not(And(AKnight, AKnave)),
     Or(BKnight, BKnave),
     Not(And(BKnight, BKnave)),
     Or(CKnight, CKnave),
     Not(And(CKnight, CKnave)),
-    Biconditional(AKnight, Or(AKnight, AKnave)),
-    Biconditional(BKnight, AKnave),
+    Or(ASaidKnight, ASaidKnave),
+    Not(And(ASaidKnight, ASaidKnave)),
+
+    Implication(
+        ASaidKnight,
+        Biconditional(AKnight, AKnight)
+    ),
+    Implication(
+        ASaidKnave,
+        Biconditional(AKnight, AKnave)
+    ),
+    Biconditional(BKnight, ASaidKnave),
     Biconditional(BKnight, CKnave),
     Biconditional(CKnight, AKnight)
 )
@@ -79,3 +106,8 @@ def main():
 
 if __name__ == "__main__":
     main()
+    print("Knowledge 2:", knowledge2.formula())
+    print("A Knight:", model_check(knowledge2, AKnight))
+    print("A Knave:", model_check(knowledge2, AKnave))
+    print("B Knight:", model_check(knowledge2, BKnight))
+    print("B Knave:", model_check(knowledge2, BKnave))
