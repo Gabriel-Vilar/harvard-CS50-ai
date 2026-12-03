@@ -1,40 +1,61 @@
-# Tic-Tac-Toe
+# 🎮 Tic-Tac-Toe — Harvard CS50 AI
 
-A project developed as part of Harvard's CS50 Introduction to Artificial Intelligence with Python.
+A project developed as part of [Harvard's CS50 Introduction to Artificial Intelligence with Python](https://cs50.harvard.edu/ai/).
 
-## Status
+## <escape>📌</escape> Status
 
-**Completed** (Core game logic, utility evaluation, and Minimax AI fully implemented).
+<escape>**Completed** —</escape> Core game logic, utility evaluation, and Minimax AI fully implemented.
 
-## Overview
+## 🎯 Overview
 
-The goal of this project is to implement an AI that plays Tic-Tac-Toe optimally using the Minimax algorithm.
+The goal of this project is to build an AI that plays Tic-Tac-Toe optimally using the **Minimax algorithm**.
 
-The project represents the game board state and applies adversarial search to determine the best possible move for the player, ensuring the AI never loses.
+The AI evaluates possible game states through adversarial search to determine the best move for the current player, ensuring it never loses when playing optimally.
 
-## Implementation Details
+## 💻 My Implementation
 
 The CS50 distribution provided the initial project structure, graphical user interface (`runner.py`), and foundational helper functions.
 
-The following core components were fully implemented in `tictactoe.py`:
-- `player`: Determines which player's turn it is (X or O) based on the board state.
-- `actions`: Returns a set of all possible available actions (empty cells) on the board.
-- `result`: Returns the new board state that results from making a move.
-- `winner`: Returns the winner of the game, if there is one.
-- `terminal`: Checks if the game is over (won, lost, or tie).
-- `utility`: Computes the final numerical utility of a terminal board (1 for X win, -1 for O win, 0 for tie).
-- `minimax` (along with `max_value` and `min_value` helper functions): Computes the optimal adversarial action for the current player using recursive game tree search.
+I implemented the core game logic in `tictactoe.py`, including:
 
-## Concepts Applied
+| Function | Description |
+|---|---|
+| `player` | Determines whose turn it is based on the board state |
+| `actions` | Returns all available moves |
+| `result` | Returns the board state after a move |
+| `winner` | Identifies the winner, if any |
+| `terminal` | Checks whether the game has ended |
+| `utility` | Evaluates the final board state: 1 for X, -1 for O, and 0 for a tie |
+| `minimax` | Finds the optimal move using adversarial search |
 
-- Adversarial Search
-- Minimax Algorithm and Recursion
-- Game Theory and State Spaces
-- Python data structures, list comprehensions, and deep copying
+I also implemented the `max_value` and `min_value` helper functions, which recursively evaluate possible game outcomes to determine the best move.
 
-## How to Run
+## 🧠 Concepts Applied
 
-From the `tictactoe` directory (with your virtual environment active):
+- ♟️ Adversarial Search
+- 🌳 Minimax Algorithm
+- 🔄 Recursion
+- 🎯 Game Theory and State Spaces
+- 🐍 Python Data Structures
+- 📋 List Comprehensions and Deep Copying
+
+## 🚀 How to Run
+
+From the `tictactoe` directory, with your Python environment active:
 
 ```bash
 python runner.py
+```
+
+The graphical interface will open, allowing you to play against the AI.
+
+## 📂 Project Files
+
+| File | Description |
+|---|---|
+| `tictactoe.py` | Game logic and Minimax AI implementation |
+| `runner.py` | Graphical interface provided by CS50 |
+
+---
+
+⭐ **Building intelligent agents through practical AI concepts.**
